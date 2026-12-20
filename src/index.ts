@@ -12,6 +12,7 @@ import programsRoutes from "./routes/programs.routes.js";
 import inscriptionsRoutes from "./routes/inscriptions.routes.js";
 import studentsRoutes from "./routes/students.routes.js";
 import messagesRoutes from "./routes/messages.routes.js";
+import activityPhotosRoutes from "./routes/activityPhotos.routes.js";
 
 const app = express();
 
@@ -36,7 +37,7 @@ app.use(
   }),
 );
 
-app.use(express.json({ limit: "1mb" }));
+app.use(express.json({ limit: "6mb" }));
 app.use(cookieParser());
 
 app.get("/api/health", (_req, res) => {
@@ -48,6 +49,7 @@ app.use("/api/programs", programsRoutes);
 app.use("/api/inscriptions", inscriptionsRoutes);
 app.use("/api/students", studentsRoutes);
 app.use("/api/messages", messagesRoutes);
+app.use("/api/activities", activityPhotosRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found." });
